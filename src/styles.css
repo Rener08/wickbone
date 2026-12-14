@@ -1344,3 +1344,280 @@ html.touch-mode.portrait #rotate-hint { display: flex; }
   0%, 20% { transform: rotate(0deg); }
   56%, 100% { transform: rotate(90deg); }
 }
+
+/* ———— 触屏菜单可读性 ————
+   舞台会把 1280×720 整体缩小；手机横屏只剩约 54% 时，原有菜单字会缩到 6–9px。
+   下面把触屏菜单的字号、行高和按钮热区按 CSS 像素排版：main.js 的 --ui-inv = 1 / --fit，
+   这些长度在舞台里再被 --fit 缩小，最终在屏幕上就是约 12–16px 的字和 ≥44px 的按钮。
+   屏幕空间不够时让菜单页面自身纵向滚动，而不是继续把文字缩小。 */
+html.touch-mode .screen {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(196, 155, 94, 0.35) transparent;
+}
+html.touch-mode .eyebrow { font-size: calc(12px * var(--ui-inv, 1)); gap: calc(8px * var(--ui-inv, 1)); }
+html.touch-mode .eyebrow-line { width: calc(24px * var(--ui-inv, 1)); }
+html.touch-mode .btn {
+  min-height: calc(44px * var(--ui-inv, 1));
+  padding: calc(8px * var(--ui-inv, 1)) calc(14px * var(--ui-inv, 1));
+  gap: calc(7px * var(--ui-inv, 1));
+  font-size: calc(15.5px * var(--ui-inv, 1));
+  line-height: 1.25;
+  touch-action: manipulation;
+}
+html.touch-mode .btn-big {
+  min-height: calc(54px * var(--ui-inv, 1));
+  padding: calc(11px * var(--ui-inv, 1)) calc(20px * var(--ui-inv, 1));
+  font-size: calc(20px * var(--ui-inv, 1));
+}
+html.touch-mode .btn-small {
+  min-height: calc(44px * var(--ui-inv, 1));
+  padding: calc(6px * var(--ui-inv, 1)) calc(13px * var(--ui-inv, 1));
+  font-size: calc(14.5px * var(--ui-inv, 1));
+}
+html.touch-mode .btn-note { font-size: calc(11.5px * var(--ui-inv, 1)); }
+html.touch-mode .link-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(44px * var(--ui-inv, 1));
+  padding: calc(3px * var(--ui-inv, 1)) 0;
+  font-size: calc(15px * var(--ui-inv, 1));
+  touch-action: manipulation;
+}
+
+/* 标题 */
+html.touch-mode .title-screen {
+  padding: calc(16px * var(--ui-inv, 1)) calc(22px * var(--ui-inv, 1)) calc(12px * var(--ui-inv, 1)) calc(30px * var(--ui-inv, 1));
+}
+html.touch-mode .title-wrap { width: calc(420px * var(--ui-inv, 1)); max-width: 100%; }
+html.touch-mode .title-eyebrow { margin-bottom: calc(4px * var(--ui-inv, 1)); }
+html.touch-mode .logo { gap: calc(14px * var(--ui-inv, 1)); margin-bottom: calc(8px * var(--ui-inv, 1)); }
+html.touch-mode .logo-en { font-size: calc(14px * var(--ui-inv, 1)); padding-bottom: calc(8px * var(--ui-inv, 1)); }
+html.touch-mode .title-tagline {
+  margin-bottom: calc(8px * var(--ui-inv, 1));
+  font-size: calc(19px * var(--ui-inv, 1));
+  line-height: 1.35;
+}
+html.touch-mode .title-tagline br { display: none; }
+html.touch-mode .title-copy {
+  max-width: none;
+  font-size: calc(13.5px * var(--ui-inv, 1));
+  line-height: 1.65;
+  letter-spacing: 0.02em;
+}
+html.touch-mode .title-go { gap: calc(9px * var(--ui-inv, 1)); margin-top: calc(12px * var(--ui-inv, 1)); }
+html.touch-mode .title-go .btn { flex: 0 0 auto; white-space: nowrap; }
+html.touch-mode .title-go .btn-flame { width: calc(13px * var(--ui-inv, 1)); height: calc(18px * var(--ui-inv, 1)); }
+html.touch-mode .seed-field {
+  flex: 1 1 calc(150px * var(--ui-inv, 1));
+  min-width: 0;
+  height: calc(46px * var(--ui-inv, 1));
+  padding: 0 calc(11px * var(--ui-inv, 1));
+  gap: calc(7px * var(--ui-inv, 1));
+}
+html.touch-mode .seed-label { font-size: calc(12px * var(--ui-inv, 1)); }
+html.touch-mode .seed-input { flex: 1 1 0; width: auto; min-width: 0; font-size: calc(16px * var(--ui-inv, 1)); }
+html.touch-mode .seed-input::placeholder { font-size: calc(13px * var(--ui-inv, 1)); }
+html.touch-mode .title-nav { flex-wrap: wrap; gap: calc(8px * var(--ui-inv, 1)); margin-top: calc(6px * var(--ui-inv, 1)); }
+html.touch-mode .title-nav .count { margin-left: calc(5px * var(--ui-inv, 1)); padding: 0 calc(5px * var(--ui-inv, 1)); font-size: calc(11px * var(--ui-inv, 1)); }
+html.touch-mode .nav-sep { font-size: calc(8px * var(--ui-inv, 1)); }
+html.touch-mode .title-touch-foot {
+  gap: calc(4px * var(--ui-inv, 1)) calc(14px * var(--ui-inv, 1));
+  padding-bottom: calc(8px * var(--ui-inv, 1));
+  font-size: calc(11.5px * var(--ui-inv, 1));
+  line-height: 1.5;
+}
+html.touch-mode .title-touch-foot kbd { padding: calc(1px * var(--ui-inv, 1)) calc(4px * var(--ui-inv, 1)); font-size: calc(10.5px * var(--ui-inv, 1)); }
+html.touch-mode .title-credit { display: none; }
+
+/* 守夜手记 */
+html.touch-mode .story-screen {
+  align-items: center;
+  justify-content: flex-start;
+  padding: calc(34px * var(--ui-inv, 1)) calc(16px * var(--ui-inv, 1)) calc(12px * var(--ui-inv, 1));
+}
+html.touch-mode .story-top { top: calc(7px * var(--ui-inv, 1)); left: calc(16px * var(--ui-inv, 1)); right: calc(16px * var(--ui-inv, 1)); }
+html.touch-mode .story-top-label { font-size: calc(12px * var(--ui-inv, 1)); letter-spacing: 0.12em; }
+html.touch-mode .story-skip { font-size: calc(15px * var(--ui-inv, 1)); }
+html.touch-mode .story-sheet {
+  flex: none;
+  width: min(1120px, 100%);
+  min-height: 0;
+  margin-top: auto;
+  margin-bottom: auto;
+  padding: calc(22px * var(--ui-inv, 1)) calc(28px * var(--ui-inv, 1)) calc(14px * var(--ui-inv, 1));
+}
+html.touch-mode .story-kicker { font-size: calc(12px * var(--ui-inv, 1)); margin-bottom: calc(4px * var(--ui-inv, 1)); padding-right: calc(52px * var(--ui-inv, 1)); }
+html.touch-mode .story-title { font-size: calc(26px * var(--ui-inv, 1)); padding-right: calc(52px * var(--ui-inv, 1)); }
+html.touch-mode .story-rule { margin: calc(7px * var(--ui-inv, 1)) 0 calc(8px * var(--ui-inv, 1)); }
+html.touch-mode .story-body { padding-right: 0; font-size: calc(16.5px * var(--ui-inv, 1)); line-height: 1.8; }
+html.touch-mode .story-stamp { top: calc(16px * var(--ui-inv, 1)); right: calc(16px * var(--ui-inv, 1)); }
+html.touch-mode .story-nav { flex-wrap: wrap; gap: calc(8px * var(--ui-inv, 1)); margin-top: calc(8px * var(--ui-inv, 1)); padding-top: calc(7px * var(--ui-inv, 1)); }
+html.touch-mode .paper-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(44px * var(--ui-inv, 1));
+  padding: calc(6px * var(--ui-inv, 1)) calc(4px * var(--ui-inv, 1));
+  font-size: calc(15px * var(--ui-inv, 1));
+  touch-action: manipulation;
+}
+html.touch-mode .paper-btn-next { padding: calc(8px * var(--ui-inv, 1)) calc(16px * var(--ui-inv, 1)); }
+html.touch-mode .story-meta { gap: calc(4px * var(--ui-inv, 1)); font-size: calc(11.5px * var(--ui-inv, 1)); }
+html.touch-mode .story-dots { gap: calc(5px * var(--ui-inv, 1)); }
+html.touch-mode .story-dot { width: calc(5px * var(--ui-inv, 1)); height: calc(5px * var(--ui-inv, 1)); }
+
+/* 暂停、死亡等纸质卡片 */
+html.touch-mode .veil-screen {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: calc(10px * var(--ui-inv, 1)) calc(11px * var(--ui-inv, 1));
+}
+html.touch-mode .veil-screen > .card,
+html.touch-mode .veil-screen > .help-card { flex: none; margin: auto; }
+html.touch-mode .card {
+  width: 100%;
+  max-width: 1180px;
+  padding: calc(20px * var(--ui-inv, 1)) calc(24px * var(--ui-inv, 1)) calc(16px * var(--ui-inv, 1));
+}
+html.touch-mode .card-topline {
+  gap: calc(9px * var(--ui-inv, 1));
+  margin-bottom: calc(4px * var(--ui-inv, 1));
+  font-size: calc(11px * var(--ui-inv, 1));
+}
+html.touch-mode .screen-title { margin-bottom: calc(3px * var(--ui-inv, 1)); font-size: calc(26px * var(--ui-inv, 1)); line-height: 1.28; }
+html.touch-mode .screen-sub { margin-bottom: calc(8px * var(--ui-inv, 1)); font-size: calc(14px * var(--ui-inv, 1)); line-height: 1.5; }
+html.touch-mode .stat-row { margin-bottom: calc(8px * var(--ui-inv, 1)); padding: calc(7px * var(--ui-inv, 1)) 0; }
+html.touch-mode .stat-cell { gap: calc(3px * var(--ui-inv, 1)); padding: 0 calc(8px * var(--ui-inv, 1)); }
+html.touch-mode .stat-cell:first-child { padding-left: 0; }
+html.touch-mode .stat-label { font-size: calc(11px * var(--ui-inv, 1)); }
+html.touch-mode .stat-value { font-size: calc(19px * var(--ui-inv, 1)); }
+html.touch-mode .stat-value small { font-size: calc(11px * var(--ui-inv, 1)); }
+html.touch-mode .stat-cell.big .stat-value { font-size: calc(25px * var(--ui-inv, 1)); }
+html.touch-mode .item-strip { flex-wrap: wrap; gap: calc(3px * var(--ui-inv, 1)) calc(8px * var(--ui-inv, 1)); margin: calc(7px * var(--ui-inv, 1)) 0 calc(8px * var(--ui-inv, 1)); }
+html.touch-mode .item-strip-label { padding-top: calc(3px * var(--ui-inv, 1)); font-size: calc(11px * var(--ui-inv, 1)); }
+html.touch-mode .item-chips { max-height: none; gap: calc(4px * var(--ui-inv, 1)) calc(5px * var(--ui-inv, 1)); }
+html.touch-mode .item-chip { gap: calc(5px * var(--ui-inv, 1)); padding: calc(2px * var(--ui-inv, 1)) calc(7px * var(--ui-inv, 1)); font-size: calc(12.5px * var(--ui-inv, 1)); }
+html.touch-mode .item-empty { padding-top: calc(2px * var(--ui-inv, 1)); font-size: calc(12.5px * var(--ui-inv, 1)); }
+
+/* 暂停 */
+html.touch-mode .pause-grid { gap: calc(7px * var(--ui-inv, 1)); margin-top: calc(10px * var(--ui-inv, 1)); }
+html.touch-mode .pause-grid .btn {
+  min-height: calc(46px * var(--ui-inv, 1));
+  padding: calc(6px * var(--ui-inv, 1)) calc(6px * var(--ui-inv, 1));
+  font-size: calc(15px * var(--ui-inv, 1));
+}
+html.touch-mode .pause-foot { margin-top: calc(7px * var(--ui-inv, 1)); font-size: calc(11.5px * var(--ui-inv, 1)); line-height: 1.5; }
+
+/* 死亡 */
+html.touch-mode .death-card { padding: calc(20px * var(--ui-inv, 1)) calc(24px * var(--ui-inv, 1)) calc(16px * var(--ui-inv, 1)); }
+html.touch-mode .death-title { font-size: calc(46px * var(--ui-inv, 1)); }
+html.touch-mode .death-line { margin-bottom: calc(10px * var(--ui-inv, 1)); font-size: calc(15.5px * var(--ui-inv, 1)); line-height: 1.65; }
+html.touch-mode .death-stats { max-width: none; margin-bottom: calc(8px * var(--ui-inv, 1)); }
+html.touch-mode .seed-line { margin-bottom: calc(6px * var(--ui-inv, 1)); font-size: calc(11.5px * var(--ui-inv, 1)); }
+html.touch-mode .seed-line b { font-size: calc(12.5px * var(--ui-inv, 1)); }
+html.touch-mode .tip-line { gap: calc(8px * var(--ui-inv, 1)); max-width: none; margin-bottom: calc(10px * var(--ui-inv, 1)); font-size: calc(13.5px * var(--ui-inv, 1)); line-height: 1.55; }
+html.touch-mode .tip-line span { margin-top: calc(2px * var(--ui-inv, 1)); font-size: calc(10.5px * var(--ui-inv, 1)); }
+html.touch-mode .death-actions { gap: calc(9px * var(--ui-inv, 1)); margin-bottom: calc(6px * var(--ui-inv, 1)); }
+html.touch-mode .death-actions .btn-big { min-height: calc(60px * var(--ui-inv, 1)); padding: calc(6px * var(--ui-inv, 1)) calc(20px * var(--ui-inv, 1)); font-size: calc(20px * var(--ui-inv, 1)); }
+html.touch-mode .death-actions .btn:not(.btn-big) { min-height: calc(60px * var(--ui-inv, 1)); padding: calc(8px * var(--ui-inv, 1)) calc(16px * var(--ui-inv, 1)); }
+html.touch-mode .minor-links { flex-wrap: wrap; gap: calc(6px * var(--ui-inv, 1)) calc(10px * var(--ui-inv, 1)); }
+html.touch-mode .minor-links .link-btn { font-size: calc(13px * var(--ui-inv, 1)); color: #6c4e35; }
+html.touch-mode .minor-links .count { font-size: calc(11px * var(--ui-inv, 1)); }
+
+/* 天亮 */
+html.touch-mode .ending-wrap {
+  width: calc(610px * var(--ui-inv, 1));
+  max-width: 100%;
+  margin: calc(30px * var(--ui-inv, 1)) 0 0 calc(38px * var(--ui-inv, 1));
+}
+html.touch-mode .ending-title { font-size: calc(52px * var(--ui-inv, 1)); }
+html.touch-mode .ending-line { margin-bottom: calc(9px * var(--ui-inv, 1)); font-size: calc(18px * var(--ui-inv, 1)); }
+html.touch-mode .ending-copy { font-size: calc(15px * var(--ui-inv, 1)); line-height: 1.8; }
+html.touch-mode .ending-stats { margin-top: calc(11px * var(--ui-inv, 1)); }
+html.touch-mode .ending-actions { gap: calc(7px * var(--ui-inv, 1)); margin-top: calc(10px * var(--ui-inv, 1)); }
+html.touch-mode .ending-actions .btn { min-height: calc(44px * var(--ui-inv, 1)); padding: calc(8px * var(--ui-inv, 1)) calc(14px * var(--ui-inv, 1)); font-size: calc(15px * var(--ui-inv, 1)); }
+html.touch-mode .ending-seed { margin-top: calc(8px * var(--ui-inv, 1)); font-size: calc(11.5px * var(--ui-inv, 1)); }
+
+/* 残页档案 */
+html.touch-mode .archive-screen {
+  display: block;
+  padding: calc(13px * var(--ui-inv, 1)) calc(14px * var(--ui-inv, 1)) calc(16px * var(--ui-inv, 1));
+}
+html.touch-mode .archive-head { flex-wrap: wrap; align-items: center; gap: calc(6px * var(--ui-inv, 1)) calc(12px * var(--ui-inv, 1)); padding-bottom: calc(8px * var(--ui-inv, 1)); }
+html.touch-mode .archive-title { font-size: calc(26px * var(--ui-inv, 1)); }
+html.touch-mode .archive-head-right { gap: calc(10px * var(--ui-inv, 1)); }
+html.touch-mode .archive-count { font-size: calc(12px * var(--ui-inv, 1)); }
+html.touch-mode .archive-count strong { font-size: calc(20px * var(--ui-inv, 1)); }
+html.touch-mode .archive-body { display: flex; flex-direction: column; gap: calc(10px * var(--ui-inv, 1)); min-height: 0; padding-top: calc(9px * var(--ui-inv, 1)); }
+html.touch-mode .archive-list { gap: calc(5px * var(--ui-inv, 1)); min-height: 0; }
+html.touch-mode .lore-tab { gap: calc(9px * var(--ui-inv, 1)); min-height: calc(46px * var(--ui-inv, 1)); padding: calc(5px * var(--ui-inv, 1)) calc(9px * var(--ui-inv, 1)); touch-action: manipulation; }
+html.touch-mode .lore-tab-index { width: calc(28px * var(--ui-inv, 1)); height: calc(28px * var(--ui-inv, 1)); font-size: calc(13px * var(--ui-inv, 1)); }
+html.touch-mode .lore-tab-title { font-size: calc(15px * var(--ui-inv, 1)); }
+html.touch-mode .lore-tab-src { font-size: calc(11.5px * var(--ui-inv, 1)); }
+html.touch-mode .archive-tip { margin-top: calc(6px * var(--ui-inv, 1)); padding-top: calc(8px * var(--ui-inv, 1)); font-size: calc(12px * var(--ui-inv, 1)); line-height: 1.55; }
+html.touch-mode .archive-detail { overflow: visible; padding-right: 0; }
+html.touch-mode .lore-paper { min-height: 0; padding: calc(18px * var(--ui-inv, 1)) calc(20px * var(--ui-inv, 1)) calc(20px * var(--ui-inv, 1)); }
+html.touch-mode .lore-source { font-size: calc(12px * var(--ui-inv, 1)); }
+html.touch-mode .lore-paper h3 { margin-bottom: calc(8px * var(--ui-inv, 1)); font-size: calc(25px * var(--ui-inv, 1)); }
+html.touch-mode .lore-body { font-size: calc(15.5px * var(--ui-inv, 1)); line-height: 1.8; }
+html.touch-mode .lore-note { margin-top: calc(10px * var(--ui-inv, 1)); padding-top: calc(8px * var(--ui-inv, 1)); }
+html.touch-mode .lore-note span { font-size: calc(11.5px * var(--ui-inv, 1)); }
+html.touch-mode .lore-note p { margin-top: calc(3px * var(--ui-inv, 1)); font-size: calc(13.5px * var(--ui-inv, 1)); line-height: 1.65; }
+html.touch-mode .paper-corner { font-size: calc(46px * var(--ui-inv, 1)); }
+html.touch-mode .lore-empty { height: auto; min-height: calc(260px * var(--ui-inv, 1)); padding: calc(20px * var(--ui-inv, 1)) calc(20px * var(--ui-inv, 1)); }
+html.touch-mode .lore-empty-mark { width: calc(46px * var(--ui-inv, 1)); height: calc(46px * var(--ui-inv, 1)); font-size: calc(20px * var(--ui-inv, 1)); }
+html.touch-mode .lore-empty h3 { margin: calc(9px * var(--ui-inv, 1)) 0 calc(5px * var(--ui-inv, 1)); font-size: calc(21px * var(--ui-inv, 1)); }
+html.touch-mode .lore-empty p { font-size: calc(14px * var(--ui-inv, 1)); line-height: 1.7; }
+html.touch-mode .lore-empty .lore-empty-small { margin-top: calc(8px * var(--ui-inv, 1)); font-size: calc(12px * var(--ui-inv, 1)); }
+
+/* 守夜须知 */
+html.touch-mode .help-card {
+  width: 100%;
+  max-width: 1180px;
+  max-height: none;
+  flex: none;
+  padding: calc(16px * var(--ui-inv, 1)) calc(22px * var(--ui-inv, 1)) calc(12px * var(--ui-inv, 1));
+  overflow: visible;
+}
+html.touch-mode .help-head { gap: calc(12px * var(--ui-inv, 1)); padding-bottom: calc(6px * var(--ui-inv, 1)); }
+html.touch-mode .help-title { font-size: calc(26px * var(--ui-inv, 1)); }
+html.touch-mode .help-grid { grid-template-columns: 1.04fr 0.96fr; gap: calc(20px * var(--ui-inv, 1)); margin-top: calc(8px * var(--ui-inv, 1)); }
+html.touch-mode .help-section h3 { gap: calc(6px * var(--ui-inv, 1)); margin-bottom: calc(4px * var(--ui-inv, 1)); padding-bottom: calc(2px * var(--ui-inv, 1)); font-size: calc(17px * var(--ui-inv, 1)); }
+html.touch-mode .help-section h3 span { font-size: calc(11px * var(--ui-inv, 1)); }
+html.touch-mode .help-h3-gap { margin-top: calc(8px * var(--ui-inv, 1)) !important; }
+html.touch-mode .key-list { gap: calc(3px * var(--ui-inv, 1)); }
+html.touch-mode .key-list li { grid-template-columns: calc(68px * var(--ui-inv, 1)) 1fr; gap: calc(7px * var(--ui-inv, 1)); font-size: calc(15px * var(--ui-inv, 1)); line-height: 1.45; }
+html.touch-mode .key-list kbd { padding: calc(1px * var(--ui-inv, 1)) calc(4px * var(--ui-inv, 1)); font-size: calc(13px * var(--ui-inv, 1)); font-weight: 600; }
+html.touch-mode .night-list { gap: calc(2px * var(--ui-inv, 1)); }
+html.touch-mode .night-list li { grid-template-columns: calc(48px * var(--ui-inv, 1)) 1fr auto; gap: calc(5px * var(--ui-inv, 1)); font-size: calc(14.5px * var(--ui-inv, 1)); line-height: 1.5; }
+html.touch-mode .night-boss { font-size: calc(12px * var(--ui-inv, 1)); }
+html.touch-mode .res-list { gap: calc(3px * var(--ui-inv, 1)); }
+html.touch-mode .res-list li { grid-template-columns: calc(7px * var(--ui-inv, 1)) calc(36px * var(--ui-inv, 1)) 1fr; gap: calc(5px * var(--ui-inv, 1)); font-size: calc(14px * var(--ui-inv, 1)); line-height: 1.45; }
+html.touch-mode .res-dot { width: calc(6px * var(--ui-inv, 1)); height: calc(6px * var(--ui-inv, 1)); }
+html.touch-mode .help-tips { gap: calc(3px * var(--ui-inv, 1)); }
+html.touch-mode .help-tips li { padding-left: calc(9px * var(--ui-inv, 1)); font-size: calc(14px * var(--ui-inv, 1)); line-height: 1.55; }
+html.touch-mode .help-foot { flex-wrap: wrap; gap: calc(4px * var(--ui-inv, 1)) calc(14px * var(--ui-inv, 1)); margin-top: calc(8px * var(--ui-inv, 1)); padding-top: calc(6px * var(--ui-inv, 1)); font-size: calc(12px * var(--ui-inv, 1)); line-height: 1.5; }
+html.touch-mode .help-motto { font-size: calc(13px * var(--ui-inv, 1)); }
+
+/* 触屏 HUD 里的常驻暂停键与按钮字（都在缩放舞台内，也按 CSS 像素补足到可读、好点） */
+html.touch-mode .t-pause {
+  width: calc(72px * var(--ui-inv, 1));
+  height: calc(44px * var(--ui-inv, 1));
+  font-size: calc(13px * var(--ui-inv, 1));
+  border-radius: calc(10px * var(--ui-inv, 1));
+}
+html.touch-mode .t-act { font-size: calc(16px * var(--ui-inv, 1)); }
+html.touch-mode .t-act small { font-size: calc(10px * var(--ui-inv, 1)); }
+html.touch-mode .t-stick-cap { top: calc(8px * var(--ui-inv, 1)); font-size: calc(11px * var(--ui-inv, 1)); }
+html.touch-mode .t-badge {
+  top: calc(-7px * var(--ui-inv, 1));
+  right: calc(-4px * var(--ui-inv, 1));
+  min-width: calc(21px * var(--ui-inv, 1));
+  height: calc(21px * var(--ui-inv, 1));
+  padding: 0 calc(4px * var(--ui-inv, 1));
+  border-radius: calc(11px * var(--ui-inv, 1));
+  font-size: calc(11px * var(--ui-inv, 1));
+}

@@ -95,9 +95,11 @@
 
 | | |
 |---|---|
-| ![手机标题页](docs/screenshots/mobile-title.png) 手机 · 标题页 | ![手机双摇杆](docs/screenshots/mobile-play.png) 手机 · 左摇杆移动，右摇杆瞄准 |
-| ![手机瞄准开火](docs/screenshots/mobile-aim.png) 手机 · 右摇杆瞄准开火 | ![手机守夜须知](docs/screenshots/mobile-help.png) 手机 · 守夜须知 |
-| ![手机暂停](docs/screenshots/mobile-pause.png) 手机 · 暂停面板 | ![竖屏提示](docs/screenshots/mobile-portrait.png) 手机 · 竖屏时提示转横屏 |
+| ![手机标题页](docs/screenshots/mobile-title.png) 手机 · 标题页（844×390 大字菜单） | ![手机序章](docs/screenshots/mobile-story.png) 手机 · 序章故事 |
+| ![手机守夜须知](docs/screenshots/mobile-help.png) 手机 · 守夜须知（可滚动） | ![手机暂停](docs/screenshots/mobile-pause.png) 手机 · 暂停面板 |
+| ![手机残页档案](docs/screenshots/mobile-archive-full.png) 手机 · 残页档案 | ![手机残页正文](docs/screenshots/mobile-archive-detail.png) 手机 · 残页正文 |
+| ![手机死亡页](docs/screenshots/mobile-death.png) 手机 · 死亡页 | ![手机终局](docs/screenshots/mobile-ending.png) 手机 · 终局页 |
+| ![手机瞄准开火](docs/screenshots/mobile-aim.png) 手机 · 右摇杆瞄准开火 | ![竖屏提示](docs/screenshots/mobile-portrait.png) 手机 · 竖屏时提示转横屏 |
 
 更多检查截图（含死亡、帮助、各阶段与 QA 过程）保存在本地 `qa/`（未提交到仓库）。
 
@@ -110,9 +112,9 @@ npm test          # Node 冒烟测试
 npm run serve     # http://127.0.0.1:4173（指向 dist/）
 ```
 
-- **构建**：`build.mjs` 将 `src/main.js` 与 `src/styles.css` 打包成一份内联 HTML（约 224 KB）。
+- **构建**：`build.mjs` 将 `src/main.js` 与 `src/styles.css` 打包成一份内联 HTML（约 240 KB）。
 - **测试**：`tests/smoke.mjs` 19 项冒烟测试，覆盖种子/RNG、三层地图不变量、故事状态机、门与清房、拾取与残页持久化、残物叠加与全部 17 件组合、闪避/受击/护盾/死亡/重试、火柴、Boss→阶梯→三层结局。
-- **浏览器验收**：用 Playwright 在 Chromium 中检查了真实点击开始、故事翻页、WASD/方向键移动、鼠标瞄准击杀普通敌人与守夜人、暂停/帮助/档案/死亡与重试、商店开铜匣、残物交互、三层通关与终局画面；并检查了 1470×693 下的等比缩放。手机触屏版在 Chromium 移动设备模拟中检查了横屏双摇杆移动 / 瞄准开火、闪避 / 交互 / 火柴按钮、右上角暂停、竖屏自动暂停与转横屏提示；截图见上，原始 QA 截图在本地 `qa/`。
+- **浏览器验收**：用 Playwright 在 Chromium 中检查了真实点击开始、故事翻页、WASD/方向键移动、鼠标瞄准击杀普通敌人与守夜人、暂停/帮助/档案/死亡与重试、商店开铜匣、残物交互、三层通关与终局画面；并检查了 1470×693 下的等比缩放。手机触屏版另有独立 Playwright 终验 **56/56 全通过**（844×390 横屏，覆盖大字菜单、≥44px 点击热区、鼠标↔触控自动切换与混合设备瞄准、双摇杆移动 / 瞄准开火、闪避 / 交互 / 火柴、帮助与档案滚动、死亡 / 重试、三层终局，以及桌面键鼠回归）；QA 记录在本地 `qa/final-mobile-qa.json`，截图见上。
 - 保存内容只有残页收藏与静音状态（`localStorage`）；单局进度不存档。刷新即回到标题。
 
 ### 目录

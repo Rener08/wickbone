@@ -15,8 +15,11 @@ const audio = new AudioEngine();
 const game = new Game({ audio });
 let touchMode = false;
 try {
+  // 带触屏的设备一打开就用触屏布局（含混合输入设备）；之后若检测到鼠标/触控笔，
+  // window 的 pointermove 会切回桌面布局，再触摸又切回触屏。
   touchMode = window.matchMedia('(pointer: coarse)').matches
-    || (navigator.maxTouchPoints > 0 && window.matchMedia('(hover: none)').matches);
+    || window.matchMedia('(any-pointer: coarse)').matches
+    || navigator.maxTouchPoints > 0;
 } catch (_) { /* 老浏览器按桌面输入处理 */ }
 if (touchMode) document.documentElement.classList.add('touch-mode');
 game.touchMode = touchMode;
@@ -34,6 +37,8 @@ function fitStage() {
   const view = viewportSize();
   const scale = Math.min(view.w / W, view.h / H);
   stage.style.setProperty('--fit', String(Math.max(0.15, scale)));
+  // 触屏菜单按 CSS 像素排字，需要抵消舞台缩放后的字高（见 styles.css 末尾）。
+  document.documentElement.style.setProperty('--ui-inv', String(1 / Math.max(0.15, scale)));
 }
 fitStage();
 window.addEventListener('resize', () => { fitStage(); refreshOrientation(); });
@@ -44,6 +49,7 @@ const pressed = new Set();
 let ui = null;
 let touch = null;
 const touchVec = { x: 0, y: 0 };
+let lastMouseMove = null;
 
 function clearInputs() {
   pressed.clear();
@@ -84,16 +90,24 @@ function toggleSound() {
   if (ui) ui.sync(true);
 }
 
-function enableTouchMode() {
-  if (touchMode) return;
-  touchMode = true;
-  document.documentElement.classList.add('touch-mode');
-  game.touchMode = true;
-  touch?.setEnabled(true);
+function setTouchMode(value) {
+  if (touchMode === value) return;
+  touchMode = value;
+  document.documentElement.classList.toggle('touch-mode', value);
+  game.touchMode = value;
+  touch?.setEnabled(value);
+  if (!value) {
+    touchVec.x = 0;
+    touchVec.y = 0;
+    game.touchAiming = false;
+    applyMoveInput();
+  }
   refreshOrientation();
   // 触屏模式可能让帮助页的操作说明换一套文案；下一次 ui.sync 会重新渲染。
   if (ui && game.state === 'help') ui.sync(true);
 }
+function enableTouchMode() { setTouchMode(true); }
+function disableTouchMode() { setTouchMode(false); }
 
 function refreshOrientation() {
   const view = viewportSize();
@@ -202,6 +216,17 @@ window.addEventListener('pointercancel', (e) => {
 });
 window.addEventListener('pointerdown', (e) => {
   if (e.pointerType === 'touch') enableTouchMode();
+  else if (e.pointerType) disableTouchMode();
+}, { capture: true, passive: true });
+// 混合设备（触屏笔记本、带触控板的平板）按最近一次输入切换：一动鼠标就回到鼠标瞄准。
+window.addEventListener('pointermove', (e) => {
+  if (!e.pointerType || e.pointerType === 'touch') return;
+  const previous = lastMouseMove;
+  lastMouseMove = { x: e.clientX, y: e.clientY };
+  // 只认真实的指针位移。页面布局变化时，浏览器有时会在鼠标静止的情况下补发
+  // pointermove；如果只凭 pointerType 就切回桌面模式，触屏界面会被莫名关掉。
+  if (!touchMode || !previous) return;
+  if (Math.hypot(e.clientX - previous.x, e.clientY - previous.y) >= 3) disableTouchMode();
 }, { capture: true, passive: true });
 
 document.addEventListener('visibilitychange', () => {
