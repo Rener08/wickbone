@@ -8,9 +8,10 @@
 
 ## 立即开始
 
-- **在线试玩**：<__CLOUDFLARE_URL__> —— 手机横屏即可游玩，桌面浏览器同样可用。
+- **在线试玩**：<https://wickbone.pages.dev/> —— 手机横屏即可游玩，桌面浏览器同样可用。
 - **离线单文件**：直接双击打开 **`残灯.html`**（和 `dist/index.html` 是同一份文件），推荐桌面版 Chrome / Edge；支持键盘和鼠标。
 - **源码**：<https://github.com/Rener08/wickbone>
+- **发布记录**：[docs/RELEASE.md](docs/RELEASE.md)
 
 首次点按或按键后音频才会解锁；单局进度不存档，刷新即回到标题。
 
