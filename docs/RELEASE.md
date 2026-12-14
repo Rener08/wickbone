@@ -12,8 +12,8 @@
 
 - 部署对应源码提交：`77f81636b9e3eb31a2d730fc5622a8a8f18e0864`
 - Deployment ID：`2f612a00-fce2-4e56-9ae9-1ff6ec3b3e5e`
-- 本次部署 URL：<https://2f612a00.wickbone.pages.dev/>
-- 正式域名：<https://wickbone.pages.dev/>
+- 本次部署 URL（wrangler 返回的部署别名）：<https://2f612a00.wickbone.pages.dev/>——记录时该别名 HTTPS 握手失败，公开访问请使用下方已验收的正式域名。
+- 正式域名（已验收）：<https://wickbone.pages.dev/>
 - 构建产物：`dist/index.html`，246,120 字节（240 KB），SHA-256 `0e4cccf622c4f50679fe58a2ca9d42b54fa90525a02d094497e40981ea0ef860`；与根目录 `残灯.html` 一致。
 
 ## 验证结果
