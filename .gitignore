@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+.DS_Store
+
+# Local QA captures and logs are not part of the published source.
+qa/
+*.log
+
+# Local environment files
+.env
+.env.*

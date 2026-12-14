@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050908">
+  <meta name="description" content="《残灯 WICKBONE》是一场原创暗黑童话守夜：提着一盏将熄的灯，走进井底倒着生长的城，在弹幕与残物之间找回被念错的名字。">
+  <title>残灯 WICKBONE · 一场暗黑童话守夜</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070d0b'/%3E%3Cpath d='M32 8c8 10 15 17 15 29 0 10-7 17-15 19-8-2-15-9-15-19 0-12 7-19 15-29z' fill='%23e1a657'/%3E%3Cpath d='M32 23c4 6 7 10 7 16 0 5-3 9-7 10-4-1-7-5-7-10 0-6 3-10 7-16z' fill='%23fff1ba'/%3E%3C/svg%3E">
+  <style>/*__STYLE__*/</style>
+</head>
+<body>
+  <div id="stage" data-state="title">
+    <canvas id="game" width="1280" height="720" role="img" aria-label="残灯 WICKBONE：俯视角地牢战场"></canvas>
+    <div id="ui"></div>
+    <div id="touch" aria-label="触屏操作">
+      <div class="t-stick t-stick-move" data-stick="move" aria-label="移动摇杆">
+        <span class="t-ring"></span>
+        <span class="t-knob"></span>
+        <span class="t-stick-cap">移动</span>
+      </div>
+      <div class="t-stick t-stick-aim" data-stick="aim" aria-label="瞄准并发射摇杆">
+        <span class="t-ring"></span>
+        <span class="t-knob"></span>
+        <span class="t-stick-cap">瞄准 · 光屑</span>
+      </div>
+      <button type="button" class="t-act t-act-dash" data-touch="dash" aria-label="闪避，短暂无敌">
+        <span>闪避</span><small>无敌</small>
+      </button>
+      <button type="button" class="t-act t-act-interact" data-touch="interact" aria-label="交互，拾取或开匣">
+        <span>交互</span><small>拾取</small>
+      </button>
+      <button type="button" class="t-act t-act-match" data-touch="match" aria-label="放下火柴">
+        <span>火柴</span><small>爆炸</small><i class="t-badge" data-badge="matches">0</i>
+      </button>
+      <button type="button" class="t-pause" data-touch="pause" aria-label="暂停游戏">暂停</button>
+    </div>
+  </div>
+  <div id="rotate-hint" role="status" aria-live="polite">
+    <div class="rotate-glyph" aria-hidden="true"></div>
+    <p class="rotate-kicker">残灯 · 横屏守夜</p>
+    <h2>把手机横过来。</h2>
+    <p>横屏后，左拇指移动，右拇指瞄准并洒出光屑；<br>点「闪避」「交互」「火柴」行动。</p>
+  </div>
+  <noscript>
+    <p style="position:fixed;left:24px;right:24px;bottom:24px;margin:0;padding:16px;border:1px solid #b29668;background:#0b1110;color:#ead9b9;text-align:center;font-family:serif;z-index:9;">灯芯需要 JavaScript 才能点着。请在这个浏览器中启用 JavaScript，再打开这盏灯。</p>
+  </noscript>
+  <script>/*__SCRIPT__*/</script>
+</body>
+</html>
